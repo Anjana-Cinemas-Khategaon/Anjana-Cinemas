@@ -2,17 +2,17 @@ const THEATER_UPI_ID = "8871280184@ybl";
 const THEATER_NAME = "ANJANA CINEMAS";
 
 const itemsData = [
-  { id: 1, name: "LARGE POPCORN CHEESE TUB (185G)", price: 470, cat: "popcorn", tag: "CHEESY • 185 GRAM", desc: "Large tub of hot crispy popcorn coated with rich cheddar cheese (185g)", img: "images/cheese-popcorn.jpg" },
-  { id: 2, name: "LARGE POPCORN SALTED TUB (160G)", price: 440, cat: "popcorn", tag: "CLASSIC • 160 GRAM", desc: "Classic large tub of freshly popped warm salted butter popcorn (160g)", img: "images/salted-popcorn.jpg" },
-  { id: 3, name: "LARGE POPCORN CARAMEL TUB (250G)", price: 470, cat: "popcorn", tag: "BESTSELLER • 250 GRAM", desc: "Crunchy gourmet large popcorn glazed with sweet golden caramel (250g)", img: "images/caramel-popcorn.jpg" },
-  { id: 4, name: "CHILLED COKE (650 ML)", price: 300, cat: "beverages", tag: "ICE COLD • 650 ML", desc: "Large 650 ml chilled Coca-Cola served fresh with ice & straw", img: "images/coke.jpg" },
-  { id: 5, name: "FRIES MEAL COMBO (SALTED)", price: 470, cat: "combo", tag: "MEAL COMBO • SALTED", desc: "French Fries (100g) + Small Salted Popcorn (55g) + Coke (300 ml)", img: "images/fries-salted-combo.jpg" },
-  { id: 6, name: "SAMOSA MEAL COMBO (SALTED)", price: 500, cat: "combo", tag: "MEAL COMBO • SALTED", desc: "Small Salted Popcorn (55g) + Samosa (2 Pcs) + Coke (300 ml)", img: "images/samosa-salted-combo.jpg" },
-  { id: 7, name: "FRIES MEAL COMBO (CHEESE)", price: 500, cat: "combo", tag: "MEAL COMBO • CHEESE", desc: "French Fries (100g) + Small Cheese Popcorn (65g) + Coke (300 ml)", img: "images/fries-cheese-combo.jpg" },
-  { id: 8, name: "SAMOSA MEAL COMBO (CHEESE)", price: 530, cat: "combo", tag: "MEAL COMBO • CHEESE", desc: "Small Cheese Popcorn (65g) + Samosa (2 Pcs) + Coke (300 ml)", img: "images/samosa-cheese-combo.jpg" },
-  { id: 9, name: "COUPLE COMBO (CHEESE)", price: 730, cat: "combo", tag: "COUPLE SPECIAL • CHEESE", desc: "Medium Cheese Popcorn Tub (120g) + 2 Coke (450 ml each) + Fries (90g)", img: "images/couple-cheese-combo.jpg" },
-  { id: 10, name: "COUPLE COMBO (SALTED)", price: 700, cat: "combo", tag: "COUPLE SPECIAL • SALTED", desc: "Medium Salted Popcorn Tub + 2 Coke (450 ml each) + Fries (90g)", img: "images/couple-salted-combo.jpg" },
-  { id: 11, name: "FRIES MEAL COMBO (CARAMEL)", price: 530, cat: "combo", tag: "MEAL COMBO • CARAMEL", desc: "French Fries (100g) + Small Caramel Popcorn (75g) + Coke (300 ml)", img: "images/fries-caramel-combo.jpg" }
+  { id: 1, name: "LARGE POPCORN CHEESE TUB (185G)", price: 470, cat: "popcorn", tag: "CHEESY • 185 GRAM", desc: "Large tub of hot crispy popcorn coated with rich cheddar cheese (185g)", img: "./images/cheese-popcorn.jpg" },
+  { id: 2, name: "LARGE POPCORN SALTED TUB (160G)", price: 440, cat: "popcorn", tag: "CLASSIC • 160 GRAM", desc: "Classic large tub of freshly popped warm salted butter popcorn (160g)", img: "./images/salted-popcorn.jpg" },
+  { id: 3, name: "LARGE POPCORN CARAMEL TUB (250G)", price: 470, cat: "popcorn", tag: "BESTSELLER • 250 GRAM", desc: "Crunchy gourmet large popcorn glazed with sweet golden caramel (250g)", img: "./images/caramel-popcorn.jpg" },
+  { id: 4, name: "CHILLED COKE (650 ML)", price: 300, cat: "beverages", tag: "ICE COLD • 650 ML", desc: "Large 650 ml chilled Coca-Cola served fresh with ice & straw", img: "./images/coke.jpg" },
+  { id: 5, name: "FRIES MEAL COMBO (SALTED)", price: 470, cat: "combo", tag: "MEAL COMBO • SALTED", desc: "French Fries (100g) + Small Salted Popcorn (55g) + Coke (300 ml)", img: "./images/fries-salted-combo.jpg" },
+  { id: 6, name: "SAMOSA MEAL COMBO (SALTED)", price: 500, cat: "combo", tag: "MEAL COMBO • SALTED", desc: "Small Salted Popcorn (55g) + Samosa (2 Pcs) + Coke (300 ml)", img: "./images/samosa-salted-combo.jpg" },
+  { id: 7, name: "FRIES MEAL COMBO (CHEESE)", price: 500, cat: "combo", tag: "MEAL COMBO • CHEESE", desc: "French Fries (100g) + Small Cheese Popcorn (65g) + Coke (300 ml)", img: "./images/fries-cheese-combo.jpg" },
+  { id: 8, name: "SAMOSA MEAL COMBO (CHEESE)", price: 530, cat: "combo", tag: "MEAL COMBO • CHEESE", desc: "Small Cheese Popcorn (65g) + Samosa (2 Pcs) + Coke (300 ml)", img: "./images/samosa-cheese-combo.jpg" },
+  { id: 9, name: "COUPLE COMBO (CHEESE)", price: 730, cat: "combo", tag: "COUPLE SPECIAL • CHEESE", desc: "Medium Cheese Popcorn Tub (120g) + 2 Coke (450 ml each) + Fries (90g)", img: "./images/couple-cheese-combo.jpg" },
+  { id: 10, name: "COUPLE COMBO (SALTED)", price: 700, cat: "combo", tag: "COUPLE SPECIAL • SALTED", desc: "Medium Salted Popcorn Tub + 2 Coke (450 ml each) + Fries (90g)", img: "./images/couple-salted-combo.jpg" },
+  { id: 11, name: "FRIES MEAL COMBO (CARAMEL)", price: 530, cat: "combo", tag: "MEAL COMBO • CARAMEL", desc: "French Fries (100g) + Small Caramel Popcorn (75g) + Coke (300 ml)", img: "./images/fries-caramel-combo.jpg" }
 ];
 
 let cart = {};
@@ -115,10 +115,12 @@ $(document).ready(function () {
              <button class="qty-change" data-id="${item.id}" data-delta="1">+</button>
            </div>`;
 
+      const fallbackSvg = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='100' height='100'><rect width='100' height='100' fill='%23f2e3d5'/><text x='50%' y='55%' font-size='44' text-anchor='middle' dominant-baseline='middle'>🍿</text></svg>";
+
       const $ribbon = $(`
         <div class="silk-ribbon-3d">
           <div class="medallion-wrap">
-            <img src="${item.img}" class="medallion-img" id="disc-${item.id}" onerror="this.style.display='none'">
+            <img src="${item.img}" class="medallion-img" id="disc-${item.id}" loading="eager" onerror="this.onerror=null; this.src='${fallbackSvg}';">
           </div>
           <div class="ribbon-content">
             <div class="ribbon-badge">${item.tag}</div>
@@ -178,7 +180,7 @@ $(document).ready(function () {
 
   function animateFly(id) {
     const $img = $(`#disc-${id}`);
-    if (!$img.length || $img.css('display') === 'none') return;
+    if (!$img.length) return;
     const rect = $img[0].getBoundingClientRect();
     const $clone = $('<img>', { src: $img.attr('src'), class: 'fly-disc' }).css({
       left: rect.left + 'px',
@@ -214,7 +216,6 @@ $(document).ready(function () {
   }
 
   $('#openOrderBtn').on('click', function () {
-    // 1. Bina kuch order kiye Place Order block rahega
     if (Object.keys(cart).length === 0 || currentTotalAmount <= 0) {
       alert("⚠️ कृपया पहले कम से कम 1 आइटम चुनें (+ ADD दबाएं)!");
       return;
@@ -234,13 +235,12 @@ $(document).ready(function () {
     $('#confirmSendBtn').css('display', 'none');
 
     const upiUri = `upi://pay?pa=${THEATER_UPI_ID}&pn=${encodeURIComponent(THEATER_NAME)}&am=${currentTotalAmount}&cu=INR`;
-    const qrImgUrl = ["https://api.", "qrserver", ".com/v1/create-qr-code/?size=160x160&data=", encodeURIComponent(upiUri)].join("");
-    
+        const qrImgUrl = ["https://api.", "qrserver", ".com/v1/create-qr-code/?size=160x160&data=", encodeURIComponent(upiUri)].join("");
+
     $('#dynamicUpiQr').attr('src', qrImgUrl);
     $('#upiDirectLink').attr('href', upiUri);
 
-    // 2. Bina scroll kiye Payment Option seedha main screen ke beech mein khulega
-      seatModal.show();
+    seatModal.show();
     const modalEl = document.getElementById('seatModal');
     if (modalEl) modalEl.scrollTop = 0;
   });
