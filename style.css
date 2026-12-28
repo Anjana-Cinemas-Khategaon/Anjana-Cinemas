@@ -21,7 +21,6 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   padding-bottom: 120px;
-  perspective: 1600px;
 }
 
 .wave-bg {
@@ -47,12 +46,11 @@ body {
   padding: 26px 20px 32px;
   text-align: center;
   color: #fff9f2;
-  transform-style: preserve-3d;
   animation: floatHeader 5s ease-in-out infinite;
 }
 @keyframes floatHeader {
-  0%, 100% { transform: translateY(0) rotateX(3deg); }
-  50% { transform: translateY(-6px) rotateX(-2deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 .seat-ring {
   display: inline-flex;
@@ -148,6 +146,7 @@ body {
   padding: 0 16px;
   max-width: 740px;
   margin: auto;
+  perspective: 1200px;
 }
 
 .silk-ribbon-3d {
@@ -261,27 +260,34 @@ body {
   cursor: pointer;
 }
 
+/* नीचे एक ही जगह फिक्स रहने वाला PLACE ORDER बार */
 .wave-dock {
-  position: fixed;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
+  position: fixed !important;
+  bottom: 14px !important;
+  left: 14px !important;
+  right: 14px !important;
   max-width: 700px;
   margin: auto;
   background: linear-gradient(135deg, #3b2112, #211108);
   color: #fff;
   border-radius: 40px 18px 40px 18px;
-  padding: 15px 22px;
-  display: flex;
+  padding: 14px 20px;
+  display: none;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid rgba(255, 200, 140, 0.35);
-  box-shadow: 0 22px 45px rgba(33, 17, 8, 0.45);
-  transform: translateY(140%);
-  transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  z-index: 999;
+  border: 1.5px solid rgba(255, 200, 140, 0.5);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  z-index: 9998;
 }
-.wave-dock.show { transform: translateY(0); }
+.wave-dock.show {
+  display: flex !important;
+  animation: dockPop 0.3s ease;
+}
+@keyframes dockPop {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
 .send-wave-btn {
   background: linear-gradient(135deg, #e89149, #cc661d);
   color: #fff;
@@ -294,6 +300,22 @@ body {
   box-shadow: 0 8px 20px rgba(217, 121, 50, 0.45);
 }
 
+/* Place Order दबाते ही Payment Option ठीक स्क्रीन के बीच में खुलेगा (बिना स्क्रॉल किए) */
+#seatModal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 99999 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px !important;
+  background: rgba(33, 17, 8, 0.8) !important;
+}
+
 .fly-disc {
   position: fixed;
   width: 64px;
@@ -304,22 +326,4 @@ body {
   pointer-events: none;
   border: 3px solid var(--caramel);
   transition: all 0.65s cubic-bezier(0.19, 1, 0.22, 1);
-}
-
-.pay-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
-.pay-tab-btn {
-  flex: 1; padding: 10px; border-radius: 16px; border: 2px solid #d4bfa9;
-  background: #fff; color: #361e10; font-weight: 800; cursor: pointer; transition: 0.25s;
-}
-.pay-tab-btn.active {
-  background: linear-gradient(135deg, #472816, #261308);
-  color: #ffd7a8; border-color: #d97932;
-}
-.qr-box-luxe {
-  background: #fff; border: 2px dashed #d97932; border-radius: 20px;
-  padding: 14px; text-align: center; margin-bottom: 12px;
-}
-.upi-app-link {
-  display: inline-block; margin-top: 8px; padding: 7px 16px; border-radius: 20px;
-  background: #f5e6d8; color: #361e10; font-weight: 800; font-size: 0.82rem; text-decoration: none;
 }

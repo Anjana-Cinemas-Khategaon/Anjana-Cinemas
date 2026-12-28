@@ -21,7 +21,6 @@ let selectedPayMode = '';
 let currentTotalAmount = 0;
 let lastConfirmedBill = null;
 
-// Customer Side Success Chime Sound
 function playCustomerChime() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -37,7 +36,6 @@ function playCustomerChime() {
   } catch (e) {}
 }
 
-// Generate & Download HD Bill Image to Phone Gallery
 function downloadBillToGallery(bill) {
   if (!bill) return;
   const canvas = document.createElement('canvas');
@@ -45,7 +43,6 @@ function downloadBillToGallery(bill) {
   canvas.height = 480 + (bill.items.length * 42);
   const ctx = canvas.getContext('2d');
 
-  // Cream Background & Chocolate Header
   ctx.fillStyle = '#fbf7f2';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = '#361e10';
@@ -60,7 +57,6 @@ function downloadBillToGallery(bill) {
   ctx.font = '18px sans-serif';
   ctx.fillText('IN-SEAT LUXURY CAFÉ RECEIPT', 300, 92);
 
-  // Order Details
   ctx.fillStyle = '#361e10';
   ctx.textAlign = 'left';
   ctx.font = 'bold 20px sans-serif';
@@ -210,10 +206,20 @@ $(document).ready(function () {
     currentTotalAmount = sum;
     $('#cartSummary').text(`${count} ITEM${count > 1 ? 'S' : ''} SELECTED`);
     $('#cartAmount').text(`₹${sum}`);
-    count > 0 ? $('#waveDock').addClass('show') : $('#waveDock').removeClass('show');
+    if (count > 0) {
+      $('#waveDock').addClass('show');
+    } else {
+      $('#waveDock').removeClass('show');
+    }
   }
 
   $('#openOrderBtn').on('click', function () {
+    // 1. Bina kuch order kiye Place Order block rahega
+    if (Object.keys(cart).length === 0 || currentTotalAmount <= 0) {
+      alert("⚠️ कृपया पहले कम से कम 1 आइटम चुनें (+ ADD दबाएं)!");
+      return;
+    }
+
     const currentScreen = $('#screenSelect').val();
     const currentSeat = $('#seatInput').val().trim().toUpperCase();
 
@@ -233,11 +239,14 @@ $(document).ready(function () {
     $('#dynamicUpiQr').attr('src', qrImgUrl);
     $('#upiDirectLink').attr('href', upiUri);
 
-    seatModal.show();
+    // 2. Bina scroll kiye Payment Option seedha main screen ke beech mein khulega
+      seatModal.show();
+    const modalEl = document.getElementById('seatModal');
+    if (modalEl) modalEl.scrollTop = 0;
   });
 
   $('.choice-card').on('click', function () {
-      $('.choice-card').removeClass('active');
+    $('.choice-card').removeClass('active');
     $(this).addClass('active');
     selectedPayMode = $(this).data('mode');
     $('#confirmSendBtn').css('display', 'block');
