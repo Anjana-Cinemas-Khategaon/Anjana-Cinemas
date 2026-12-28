@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANJANA CINEMAS • 3D IN-SEAT MENU</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .pay-choice-grid { display: flex; gap: 12px; margin: 16px 0; }
+    .choice-card {
+      flex: 1; padding: 18px 10px; border-radius: 22px; border: 2px solid #d4bfa9;
+      background: #fff; color: #361e10; text-align: center; cursor: pointer; transition: 0.25s;
+      box-shadow: 0 8px 20px rgba(54,30,16,0.08);
+    }
+    .choice-card:hover, .choice-card.active {
+      background: linear-gradient(135deg, #472816, #261308);
+      color: #ffd7a8; border-color: #d97932; transform: translateY(-3px);
+    }
+    .qr-box-luxe {
+      background: #fff; border: 2px dashed #d97932; border-radius: 20px;
+      padding: 16px; text-align: center; margin-bottom: 12px;
+      animation: fadeInBox 0.3s ease;
+    }
+    @keyframes fadeInBox { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .phonepe-btn {
+      display: block; margin: 12px auto 6px; padding: 12px 18px; border-radius: 25px;
+      background: linear-gradient(135deg, #5f259f, #3b1366); color: #fff;
+      font-weight: 800; font-size: 0.9rem; text-decoration: none;
+      box-shadow: 0 6px 15px rgba(95, 37, 159, 0.35);
+    }
+    .live-status-overlay {
+      position: fixed; inset: 0; background: rgba(33, 17, 8, 0.88); backdrop-filter: blur(10px);
+      z-index: 9999; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .status-box {
+      background: #fbf7f2; color: #361e10; border-radius: 30px; padding: 26px 20px;
+      max-width: 410px; width: 100%; text-align: center; border: 3px solid #d97932;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    }
+    .status-box.accepted { border-color: #2e7d32; background: #f1f8e9; }
+    .bill-actions { display: none; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+  <div class="wave-bg"></div>
+
+  <!-- 3D Luxe Header -->
+  <div class="luxe-header container">
+    <div class="seat-ring">🎬 IN-HALL LUXURY CAFÉ SERVICE</div>
+    <h1>🍿 ANJANA CINEMAS</h1>
+    <p>SELECT YOUR SCREEN & SEAT NUMBER BELOW</p>
+
+    <div class="seat-input-bar shadow-lg">
+      <select id="screenSelect" class="form-select form-select-sm border-0 rounded-pill fw-bold" style="width: auto; background:#fff8f0; color:#361e10;">
+        <option value="SCREEN 1">SCREEN 1</option>
+        <option value="SCREEN 2">SCREEN 2</option>
+        <option value="BALCONY">BALCONY</option>
+      </select>
+      <input type="text" id="seatInput" placeholder="SEAT (E.G. G-05)" maxlength="10">
+    </div>
+  </div>
+
+  <!-- 4 Category Tabs -->
+  <div class="orbit-cats container justify-content-md-center">
+    <button class="orbit-btn active" data-cat="all">✨ ALL</button>
+    <button class="orbit-btn" data-cat="popcorn">🍿 POPCORN</button>
+    <button class="orbit-btn" data-cat="beverages">🥤 BEVERAGES</button>
+    <button class="orbit-btn" data-cat="combo">🎁 COMBO</button>
+  </div>
+
+  <!-- 3D Curved Silk Ribbon Stream -->
+  <div class="ribbon-stream" id="menuStream"></div>
+
+  <!-- 3D Floating Cart Dock -->
+  <div class="wave-dock" id="waveDock">
+    <div>
+      <div style="font-size:0.78rem; color:#e6cbb3;" id="cartSummary">0 ITEMS SELECTED</div>
+      <div style="font-size:1.3rem; font-weight:900; color:#ffd7a8;" id="cartAmount">₹0</div>
+    </div>
+    <button class="send-wave-btn" id="openOrderBtn">PLACE ORDER 🚀</button>
+  </div>
+
+  <!-- Payment Selection Modal -->
+  <div class="modal fade" id="seatModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 28px; background: #fbf7f2; color: #361e10;">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">💳 PAYMENT OPTION CHUNEIN</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div style="display:flex; gap:8px; margin-bottom:12px;">
+            <select id="modalScreen" class="form-select rounded-pill fw-bold" style="flex:1;">
+              <option value="SCREEN 1">SCREEN 1</option>
+              <option value="SCREEN 2">SCREEN 2</option>
+              <option value="BALCONY">BALCONY</option>
+            </select>
+            <input type="text" id="modalSeat" class="form-control rounded-pill text-uppercase fw-bold" placeholder="SEAT (E.G. G-05)" style="flex:1;">
+          </div>
+
+          <div class="fw-bold small text-center">TOTAL BILL AMOUNT: <span id="modalPayTotal" style="color:#d97932; font-size:1.2rem;">₹0</span></div>
+
+          <div class="pay-choice-grid">
+            <div class="choice-card" id="optCash" data-mode="Cash on Seat">
+              <div style="font-size:1.8rem;">💵</div>
+              <div class="fw-bold small mt-1">CASH PAYMENT</div>
+            </div>
+            <div class="choice-card" id="optUpi" data-mode="Online UPI">
+              <div style="font-size:1.8rem;">📱</div>
+              <div class="fw-bold small mt-1">UPI PAYMENT</div>
+            </div>
+          </div>
+
+          <div id="cashInfoSection" class="qr-box-luxe" style="display:none; background:#fff8f0;">
+            <div style="font-size:2rem;">🍿💵</div>
+            <div class="fw-bold" style="font-size:1rem; margin-top:4px;">आपका ऑर्डर आ जाएगा, फिर आप वेटर को कैश पेमेंट कर दीजिएगा!</div>
+            <p style="font-size:0.82rem; color:#6b442a; margin-top:6px;">नीचे बटन दबाते ही आपका ऑर्डर किचन में भेज दिया जाएगा।</p>
+          </div>
+
+          <div id="onlineQrSection" class="qr-box-luxe" style="display:none;">
+            <div style="font-size:0.82rem; font-weight:800; color:#6b442a; margin-bottom:6px;">QR Code स्कैन करके पेमेंट करें</div>
+            <img id="dynamicUpiQr" src="" alt="UPI QR Code" style="width:160px; height:160px; border-radius:12px; border:1px solid #ddd;">
+            <a id="upiDirectLink" href="#" class="phonepe-btn">📲 Direct PhonePe / UPI से पेमेंट करें</a>
+            <p style="font-size:0.76rem; color:#7a5c46; margin-top:6px;">पेमेंट होने के बाद नीचे <b>"I HAVE PAID"</b> पर क्लिक करें</p>
+          </div>
+        </div>
+
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn rounded-pill px-4 fw-bold text-white w-100" id="confirmSendBtn" style="display:none;">
+            CONFIRM ORDER 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Customer Status & Bill Save/Print Screen -->
+  <div class="live-status-overlay" id="liveTrackingScreen">
+    <div class="status-box" id="trackingCard">
+      <div id="trackIcon" style="font-size:3.2rem;">⏳</div>
+      <h3 id="trackTitle" class="fw-bold mt-2">पेमेंट चेक हो रहा है...</h3>
+      <p id="trackDesc" class="small mt-2" style="color:#6b442a;">काउंटर पर आपका पेमेंट देखा जा रहा है। कृपया कुछ सेकंड रुकें...</p>
+      <div id="trackSeatBadge" class="mt-3 fw-bold" style="background:#361e10; color:#ffd7a8; padding:6px 14px; border-radius:20px; display:inline-block;"></div>
+      
+      <!-- Save Bill to Gallery & Print Bill Buttons -->
+      <div class="bill-actions" id="customerBillActions">
+        <button class="btn rounded-pill px-3 fw-bold text-white" id="saveGalleryBtn" style="background:#361e10; font-size:0.82rem;">📥 Save Bill to Gallery</button>
+        <button class="btn rounded-pill px-3 fw-bold text-white" id="printCustomerBillBtn" style="background:#d97932; font-size:0.82rem;">🖨️ Print Bill</button>
+        <button class="btn rounded-pill px-4 fw-bold text-white w-100 mt-2" id="closeTrackBtn" style="background:#2e7d32;">👌 DONE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="jquery.min.js"></script>
+  <script src="bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>  
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANJANA CINEMAS • CANTEEN COUNTER ADMIN</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+    body { background: #fbf7f2; color: #361e10; padding: 20px; }
+    
+    .green-alert-banner {
+      background: linear-gradient(135deg, #2e7d32, #1b5e20);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 20px;
+      margin: 0 auto 18px;
+      max-width: 920px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(46, 125, 50, 0.45);
+      border: 2px solid #a5d6a7;
+      animation: pulseAlert 1s infinite alternate;
+    }
+    @keyframes pulseAlert { from { transform: scale(1); } to { transform: scale(1.015); } }
+
+    .top-bar {
+      background: linear-gradient(135deg, #472816, #261308); color: #fff;
+      padding: 20px; border-radius: 28px 12px 28px 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; margin: 0 auto 18px; max-width: 920px;
+    }
+    .summary-strip {
+      display: flex; flex-wrap: wrap; gap: 12px; max-width: 920px; margin: 0 auto 20px;
+    }
+    .sum-pill {
+      flex: 1; min-width: 180px; background: #fff; padding: 14px 18px; border-radius: 20px;
+      border-left: 5px solid #d97932; box-shadow: 0 8px 20px rgba(54,30,16,0.06);
+    }
+    .btn { padding: 10px 16px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; margin: 2px; }
+    .btn-gold { background: #d97932; color: #fff; }
+    .btn-green { background: #2e7d32; color: #fff; box-shadow: 0 4px 12px rgba(46,125,50,0.35); }
+    .btn-light { background: #fff8f0; color: #361e10; }
+    .orders-list { display: flex; flex-direction: column; gap: 15px; max-width: 920px; margin: auto; }
+    .order-ribbon {
+      background: #fff; border-left: 6px solid #d97932; border-radius: 30px 14px 30px 14px;
+      padding: 18px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px;
+      box-shadow: 0 10px 25px rgba(54,30,16,0.08);
+    }
+    .seat-tag { background: #361e10; color: #ffd7a8; padding: 6px 14px; border-radius: 20px; font-weight: 800; }
+    .pay-badge { display: inline-block; padding: 5px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 800; margin-top: 6px; }
+    .pay-verified { background: #e8f5e9; color: #2e7d32; border: 1.5px solid #2e7d32; }
+    .pay-pending { background: #fff3e0; color: #e65100; border: 1.5px solid #ef6c00; }
+    .gst-box { background: #fff; padding: 16px; border-radius: 18px; margin: 0 auto 20px; max-width: 920px; border: 1px solid #e6cbb3; display: none; }
+    .gst-box input { padding: 8px; margin: 5px; border-radius: 8px; border: 1px solid #ccc; }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="green-alert-banner" id="greenPayBanner">
+    <div>
+      <div style="font-size:1.1rem; font-weight:900;">🔔 कस्टमर ने पेमेंट कर दिया है! क्या पेमेंट आ गया?</div>
+      <div id="bannerDetails" style="font-size:0.9rem; color:#e8f5e9; margin-top:3px;">Checking payment...</div>
+    </div>
+    <button class="btn btn-light" id="bannerConfirmBtn" style="color:#1b5e20;">✅ Confirm Payment & ऑर्डर देने जाएं</button>
+  </div>
+
+  <div class="top-bar">
+    <div>
+      <h2 style="text-transform: uppercase; letter-spacing: 1.5px;">🎬 ANJANA CINEMAS • LIVE CANTEEN</h2>
+      <p style="font-size:0.85rem; color:#e6cbb3;">IN-SEAT ORDERS, VOICE ALERTS & GST BILLING</p>
+    </div>
+    <div>
+      <button class="btn btn-light" onclick="announceOrder('Screen 1, Seat G-05')">🔊 TEST VOICE</button>
+      <button class="btn btn-light" onclick="toggleGST()">⚙️ GST SETTINGS</button>
+      <button class="btn btn-gold" onclick="saveAndClear()">📥 SAVE DAY REPORT & CLEAR</button>
+    </div>
+  </div>
+
+  <!-- Live Cash vs Online Summary Strip -->
+  <div class="summary-strip">
+    <div class="sum-pill" style="border-color:#2e7d32;">
+      <div style="font-size:0.78rem; font-weight:800; color:#6b442a;">📱 ONLINE UPI COLLECTION</div>
+      <div style="font-size:1.4rem; font-weight:900; color:#2e7d32;" id="onlineTotalDisplay">₹0</div>
+    </div>
+    <div class="sum-pill" style="border-color:#d97932;">
+      <div style="font-size:0.78rem; font-weight:800; color:#6b442a;">💵 CASH ON SEAT COLLECTION</div>
+      <div style="font-size:1.4rem; font-weight:900; color:#d97932;" id="cashTotalDisplay">₹0</div>
+    </div>
+    <div class="sum-pill" style="border-color:#361e10;">
+      <div style="font-size:0.78rem; font-weight:800; color:#6b442a;">💰 GRAND TOTAL SALE</div>
+      <div style="font-size:1.4rem; font-weight:900; color:#361e10;" id="grandTotalDisplay">₹0</div>
+    </div>
+  </div>
+
+  <div class="gst-box" id="gstSettings">
+    <h4>TAX INVOICE DETAILS</h4>
+    <input type="text" id="gstNo" placeholder="GSTIN (e.g. 23AAAAA0000A1Z5)">
+    <input type="text" id="cinemaAddr" placeholder="Theater Address">
+    <label><input type="checkbox" id="gstEnable"> Enable 5% GST (2.5% CGST + 2.5% SGST)</label>
+    <button class="btn btn-gold" onclick="saveGST()">SAVE</button>
+  </div>
+
+  <div class="orders-list" id="ordersContainer">Loading live orders...</div>
+  <div id="printArea"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>  
+  <script src="firebase-config.js"></script>
+  <script>
+    const pass = prompt("Enter ANJANA CINEMAS Admin Password:");
+    if (pass !== "anjana123") {
+      document.body.innerHTML = "<h2 style='text-align:center;margin-top:50px;'>❌ Access Denied! Wrong Password.</h2>";
+      throw new Error("Unauthorized");
+    }
+
+    let allOrders = [];
+    let isInitialLoad = true;
+    document.getElementById('gstNo').value = localStorage.getItem('ac_gst') || '';
+    document.getElementById('cinemaAddr').value = localStorage.getItem('ac_addr') || 'ANJANA CINEMAS';
+    document.getElementById('gstEnable').checked = localStorage.getItem('ac_gst_on') === 'true';
+
+    function announceOrder(seatLabel) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+
+      if ('speechSynthesis' in window) {
+        const cleanSeat = seatLabel.replace('•', ',');
+        const msg = new SpeechSynthesisUtterance(`New order received from ${cleanSeat}`);
+        msg.rate = 0.95;
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    function toggleGST() {
+      const box = document.getElementById('gstSettings');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+    function saveGST() {
+      localStorage.setItem('ac_gst', document.getElementById('gstNo').value);
+      localStorage.setItem('ac_addr', document.getElementById('cinemaAddr').value);
+      localStorage.setItem('ac_gst_on', document.getElementById('gstEnable').checked);
+      alert("✅ GST Settings Saved!");
+      toggleGST();
+    }
+
+    db.collection("anjana_cinemas_orders").orderBy("timestamp", "desc").onSnapshot(snap => {
+      if (!isInitialLoad) {
+        snap.docChanges().forEach(change => {
+          if (change.type === "added") {
+            const newOrd = change.doc.data();
+            announceOrder(newOrd.seat || "Seat");
+          }
+        });
+      }
+      isInitialLoad = false;
+
+      allOrders = [];
+      const container = document.getElementById('ordersContainer');
+      container.innerHTML = '';
+      let pendingOnlineOrder = null;
+      let onlineSum = 0, cashSum = 0;
+
+      snap.forEach(doc => {
+        const data = { id: doc.id, ...doc.data() };
+        allOrders.push(data);
+        const itemsText = data.items.map(i => `${i.name} x${i.qty}`).join(', ');
+        const isPaid = data.paymentStatus === 'Payment Confirmed';
+
+        if (data.paymentMode === 'Online UPI') onlineSum += Number(data.total || 0);
+        else cashSum += Number(data.total || 0);
+
+        if (!isPaid && data.paymentMode === 'Online UPI' && !pendingOnlineOrder) {
+          pendingOnlineOrder = data;
+        }
+
+        container.innerHTML += `
+          <div class="order-ribbon">
+            <div>
+              <span class="seat-tag">${data.seat}</span>
+              <span style="margin-left:10px; font-weight:800; color:${data.status==='Delivered'?'green':'#d97932'}">● ${data.status}</span>
+              <div style="margin-top:8px; font-weight:700; font-size:1.05rem;">${itemsText}</div>
+              <div class="pay-badge ${isPaid ? 'pay-verified' : 'pay-pending'}">
+                ${isPaid ? '✅ Payment Confirmed (' + (data.paymentMode || '') + ')' : '⏳ ' + (data.paymentStatus || 'Pending')}
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.3rem; font-weight:900;">₹${data.total}</div>
+              <div style="margin-top:8px;">
+                ${!isPaid ? `<button class="btn btn-green" onclick="confirmPayment('${data.id}')">✅ Confirm Payment</button>` : ''}
+                <button class="btn btn-light" onclick="printBill('${data.id}')">🖨️ Print Bill</button>
+                ${data.status !== 'Delivered' ? `<button class="btn btn-gold" onclick="markDelivered('${data.id}')">🍿 Deliver Order</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('onlineTotalDisplay').innerText = `₹${onlineSum}`;
+      document.getElementById('cashTotalDisplay').innerText = `₹${cashSum}`;
+      document.getElementById('grandTotalDisplay').innerText = `₹${onlineSum + cashSum}`;
+
+      const banner = document.getElementById('greenPayBanner');
+      if (pendingOnlineOrder) {
+        banner.style.display = 'flex';
+        document.getElementById('bannerDetails').innerText = `Seat: ${pendingOnlineOrder.seat} • Amount: ₹${pendingOnlineOrder.total} (यदि पेमेंट आ गया है तो Confirm दबाएं)`;
+        document.getElementById('bannerConfirmBtn').onclick = () => confirmPayment(pendingOnlineOrder.id);
+      } else {
+        banner.style.display = 'none';
+      }
+
+      if (allOrders.length === 0) container.innerHTML = "<p style='text-align:center;'>No active orders right now.</p>";
+    });
+
+    function confirmPayment(id) {
+      db.collection("anjana_cinemas_orders").doc(id).update({ paymentStatus: "Payment Confirmed" });
+    }
+
+    function markDelivered(id) {
+      db.collection("anjana_cinemas_orders").doc(id).update({ status: "Delivered" });
+    }
+
+    function printBill(id) {
+      const ord = allOrders.find(o => o.id === id);
+      const gstOn = localStorage.getItem('ac_gst_on') === 'true';
+      const gstNo = localStorage.getItem('ac_gst') || 'N/A';
+      const addr = localStorage.getItem('ac_addr') || 'ANJANA CINEMAS';
+      const cgst = gstOn ? (ord.total * 0.025).toFixed(2) : 0;
+      const sgst = gstOn ? (ord.total * 0.025).toFixed(2) : 0;
+      const grand = gstOn ? (ord.total + parseFloat(cgst) + parseFloat(sgst)).toFixed(2) : ord.total;
+
+      document.getElementById('printArea').innerHTML = `
+        <div style="width:280px; font-family:monospace; padding:10px;">
+          <center>
+            <h3>ANJANA CINEMAS</h3>
+            <p>${addr}</p>
+            ${gstOn ? `<p>GSTIN: ${gstNo}</p><b>TAX INVOICE</b>` : `<b>CASH MEMO</b>`}
+          </center>
+          <hr>
+          <p>Seat: ${ord.seat}</p>
+          <p>Pay: ${ord.paymentMode || 'Cash'} (${ord.paymentStatus || ''})</p>
+          <hr>
+          ${ord.items.map(i => `<p>${i.name} x${i.qty} = ₹${i.price * i.qty}</p>`).join('')}
+          <hr>
+          <p>Sub Total: ₹${ord.total}</p>
+          ${gstOn ? `<p>CGST (2.5%): ₹${cgst}</p><p>SGST (2.5%): ₹${sgst}</p>` : ''}
+          <h4>GRAND TOTAL: ₹${grand}</h4>
+          <hr>
+          <center><p>Enjoy the Movie! Visit Again</p></center>
+        </div>
+      `;
+      window.print();
+    }
+
+    function saveAndClear() {
+      if (!confirm("Download today's detailed Cash & Online report & clear all orders?")) return;
+      let csv = "Seat Number,Items Ordered,Payment Mode,Payment Status,Order Status,Amount (INR)\n";
+      let totalCash = 0, totalOnline = 0;
+
+      allOrders.forEach(o => {
+        const itm = o.items.map(i => `${i.name}(${i.qty})`).join(' | ');
+        const amt = Number(o.total || 0);
+        if (o.paymentMode === 'Online UPI') totalOnline += amt;
+        else totalCash += amt;
+        csv += `"${o.seat}","${itm}","${o.paymentMode}","${o.paymentStatus}","${o.status}",${amt}\n`;
+      });
+
+      csv += `\n"","","","","TOTAL CASH COLLECTION",${totalCash}\n`;
+      csv += `"","","","","TOTAL ONLINE UPI COLLECTION",${totalOnline}\n`;
+      csv += `"","","","","GRAND TOTAL SALE",${totalCash + totalOnline}\n`;
+
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Anjana_Cinemas_Day_Report_${new Date().toLocaleDateString().replace(/\//g, '-')}.csv`;
+      a.click();
+
+      allOrders.forEach(o => db.collection("anjana_cinemas_orders").doc(o.id).delete());
+    }
+  </script>
+</body>
+</html>
